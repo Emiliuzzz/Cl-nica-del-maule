@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+*.env
+db.sqlite3
+
+# Angular
+node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,306 @@
+<!-- ==========================================================================
+     HERO SECTION
+     ========================================================================== -->
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <!-- Hero Text Content -->
+    <div class="hero-content animate-fade-in-up">
+      <div class="badge">EVALUACIÓN INICIAL GRATUITA</div>
+      <h1 class="hero-title text-gradient">
+        Ortodoncia avanzada para diseñar tu sonrisa ideal
+      </h1>
+      <p class="hero-description">
+        En la <strong>Clínica de Ortodoncia Dr. Carlos</strong> somos especialistas dedicados a corregir la alineación y mordida de tus dientes con tratamientos cómodos y tecnología de punta.
+      </p>
+      
+      <div class="hero-bullets">
+        <div class="hero-bullet">
+          <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Especialistas certificados por la superintendencia de salud en Ortodoncia y Ortopedia.</span>
+        </div>
+        <div class="hero-bullet">
+          <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Ubicación céntrica en edificio , Talca.</span>
+        </div>
+        <div class="hero-bullet">
+          <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>hola.</span>
+        </div>
+        <div class="hero-bullet">
+          <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>nadaa.</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a routerLink="/tratamientos" class="btn btn-primary">
+          Ver Tratamientos
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a [href]="'https://wa.me/' + (clinicInfo()?.whatsapp || '56940034778') + '?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n.'" 
+           target="_blank" 
+           class="btn btn-secondary">
+           Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Media Loop -->
+    <div class="hero-media animate-fade-in-up delay-200">
+      <div class="hero-video-wrapper">
+        <video class="hero-video" autoplay loop muted playsinline>
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-dentist-examining-patients-teeth-42318-large.mp4" type="video/mp4">
+          Tu navegador no soporta reproducción de videos.
+        </video>
+        <div class="video-overlay">
+          <div class="shape-glass"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     QUICK NAVIGATION SECTION
+     ========================================================================== -->
+<section class="section-padding" style="background-color: var(--color-primary-light);">
+  <div class="container">
+    <div class="section-title-wrapper">
+      <p class="section-subtitle">Nuestra Clínica</p>
+      <h2 class="section-title">Servicios y Especialidades a tu Alcance</h2>
+      <p style="color: var(--color-text-muted);">
+        Haz clic en cada sección para conocer en detalle toda la información y tratamientos que tenemos preparados para ti.
+      </p>
+    </div>
+
+    <div class="treatments-grid">
+      <!-- Card Tratamientos -->
+      <div class="treatment-card animate-fade-in-up" routerLink="/tratamientos" style="cursor: pointer;">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.5 4.5 3 6v4c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-4c1.5-1.5 3-3.5 3-6 0-3.5-2.5-6-6-6z"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Tratamientos Especializados</h3>
+        <p class="card-description">Ortodoncia interceptiva, frenillos cerámicos y autoligados.</p>
+        <span class="card-link">
+          Ver Tratamientos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span>
+      </div>
+
+      <!-- Card Nosotros -->
+      <div class="treatment-card animate-fade-in-up delay-100" routerLink="/nosotros" style="cursor: pointer;">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Sobre Nosotros</h3>
+        <p class="card-description">Conoce la trayectoria de la clínica y la filosofía clínica de excelencia y calidez que nos caracteriza.</p>
+        <span class="card-link">
+          Conocer al Doctor
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span>
+      </div>
+
+      <!-- Card Conoce -->
+      <div class="treatment-card animate-fade-in-up delay-200" routerLink="/conoce" style="cursor: pointer;">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Nuestra Clínica & Tecnología</h3>
+        <p class="card-description">Explora nuestras modernas instalaciones en Talca y preguntas frecuentes.</p>
+        <span class="card-link">
+          Explorar Clínica
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CONTACT SECTION
+     ========================================================================== -->
+<section id="contacto" class="section-padding">
+  <div class="container">
+    <div class="section-title-wrapper">
+      <p class="section-subtitle">Contacto</p>
+      <h2 class="section-title">¿Listo para comenzar a sonreír? Escríbenos</h2>
+      <p style="color: var(--color-text-muted);">
+        Reserva tu hora de evaluación gratuita o envíanos tus dudas. Nuestro equipo te responderá a la brevedad.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact Info Card -->
+      <div class="contact-info-card">
+        <h3>Información General</h3>
+        
+        <div class="contact-details">
+          <!-- Direccion -->
+          <div class="contact-detail-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <p class="contact-detail-title">Dirección</p>
+              <p class="contact-detail-value">{{ clinicInfo()?.address }}</p>
+            </div>
+          </div>
+
+          <!-- Telefonos -->
+          <div class="contact-detail-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <p class="contact-detail-title">Teléfono de Atención</p>
+              <p class="contact-detail-value">{{ clinicInfo()?.phone }}</p>
+            </div>
+          </div>
+
+          <!-- Correo -->
+          <div class="contact-detail-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <p class="contact-detail-title">Correo de Contacto</p>
+              <p class="contact-detail-value">
+                <a [href]="'mailto:' + clinicInfo()?.email">{{ clinicInfo()?.email }}</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Horarios -->
+          <div class="contact-detail-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <div>
+              <p class="contact-detail-title">Horario de Atención</p>
+              <p class="contact-detail-value">{{ clinicInfo()?.schedule }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="social-link">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form Wrapper -->
+      <div class="contact-form-card">
+        <h3 class="form-title">Envíanos un Mensaje</h3>
+
+        <!-- Form Status Alerts -->
+        @if (formStatus() === 'success') {
+          <div class="form-msg form-msg-success">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>¡Mensaje enviado con éxito! Nos comunicaremos contigo muy pronto.</span>
+          </div>
+        }
+        @if (formStatus() === 'error') {
+          <div class="form-msg form-msg-error">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+            <span>Ocurrió un error al enviar el mensaje. Por favor, inténtalo de nuevo o contáctanos por WhatsApp.</span>
+          </div>
+        }
+
+        <!-- Interactive Reactive Form -->
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <div class="form-grid">
+            <!-- Nombre -->
+            <div class="form-group">
+              <label class="form-label">Nombre Completo *</label>
+              <input type="text" formControlName="name" class="form-control" placeholder="Ej. Juan Pérez">
+              @if (contactForm.get('name')?.touched && contactForm.get('name')?.invalid) {
+                <span class="form-error">Ingresa al menos 3 caracteres.</span>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="form-label">Correo Electrónico *</label>
+              <input type="email" formControlName="email" class="form-control" placeholder="nombre@correo.com">
+              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+                <span class="form-error">Ingresa un correo electrónico válido.</span>
+              }
+            </div>
+
+            <!-- Telefono -->
+            <div class="form-group">
+              <label class="form-label">Teléfono *</label>
+              <input type="tel" formControlName="phone" class="form-control" placeholder="Ej. +56912345678">
+              @if (contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid) {
+                <span class="form-error">Ingresa un formato de teléfono válido.</span>
+              }
+            </div>
+
+            <!-- Asunto -->
+            <div class="form-group">
+              <label class="form-label">Asunto del Contacto *</label>
+              <select formControlName="subject" class="form-control">
+                <option value="" disabled selected>Selecciona un asunto</option>
+                <option value="Consulta General">Consulta General</option>
+                <option value="Agendar Evaluación Gratuita">Agendar Evaluación Gratuita</option>
+                <option value="Presupuestos o Precios">Presupuestos o Precios</option>
+                <option value="Invisalign / Estética">Consulta sobre Invisalign / Ortodoncia Estética</option>
+              </select>
+              @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid) {
+                <span class="form-error">Selecciona un asunto para tu mensaje.</span>
+              }
+            </div>
+
+            <!-- Mensaje -->
+            <div class="form-group form-group-full">
+              <label class="form-label">Mensaje o Comentarios *</label>
+              <textarea formControlName="message" rows="4" class="form-control" placeholder="Cuéntanos brevemente sobre tu caso o dudas..."></textarea>
+              @if (contactForm.get('message')?.touched && contactForm.get('message')?.invalid) {
+                <span class="form-error">Escribe un mensaje de al menos 10 caracteres.</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-submit-container">
+            <button type="submit" 
+                    [disabled]="formStatus() === 'submitting'" 
+                    class="btn btn-primary btn-group-full">
+              <span>{{ formStatus() === 'submitting' ? 'Enviando...' : 'Enviar Mensaje' }}</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     MAP IFRAME SECTION
+     ========================================================================== -->
+<section class="section-padding map-section">
+  <div class="container">
+    <div class="map-wrapper">
+      <iframe 
+        class="map-iframe"
+        [src]="clinicInfo()?.map_iframe_url | anySafeUrl"
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>

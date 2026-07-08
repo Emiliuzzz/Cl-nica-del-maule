@@ -1,0 +1,125 @@
+<!-- ==========================================================================
+     HEADER & NAVBAR
+     ========================================================================== -->
+<header>
+  <div class="container header-container">
+    <!-- Clinic Logo -->
+    <a routerLink="/" class="logo-link">
+      <svg class="logo-icon" viewBox="0 0 24 24">
+        <!-- Dental Cross / Tooth representation -->
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-4H7v-2h4V7h2v4h4v2h-4v4z"/>
+      </svg>
+      <span class="logo-text">Dr. <span>Carlos</span></span>
+    </a>
+
+    <!-- Hamburger icon for mobile view -->
+    <button class="burger-menu" [class.open]="isMobileMenuOpen()" (click)="toggleMobileMenu()">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+
+    <!-- Navigation Menu -->
+    <nav [class.open]="isMobileMenuOpen()">
+      <ul class="nav-links">
+        <li>
+          <a routerLink="/" 
+             class="nav-link" 
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+        </li>
+        <li>
+          <a routerLink="/tratamientos" 
+             class="nav-link" 
+             routerLinkActive="active">Tratamientos</a>
+        </li>
+        <li>
+          <a routerLink="/nosotros" 
+             class="nav-link" 
+             routerLinkActive="active">Nosotros</a>
+        </li>
+        <li>
+          <a routerLink="/conoce" 
+             class="nav-link" 
+             routerLinkActive="active">Conoce</a>
+        </li>
+      </ul>
+      <a routerLink="/" fragment="contacto" class="btn btn-primary btn-sm">Agendar Evaluación</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     ROUTER OUTLET FOR PAGES
+     ========================================================================== -->
+<main style="min-height: 60vh;">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer>
+  <div class="container footer-grid">
+    <!-- Clinic description -->
+    <div class="footer-col">
+      <span class="footer-logo">Dr. <span>Carlos</span></span>
+      <p class="footer-desc">
+        Clínica de Ortodoncia Dr. Carlos. Especialistas certificados dedicados al diseño de sonrisas saludables y estéticas en la ciudad de Talca.
+      </p>
+    </div>
+
+    <!-- Quick Navigation Links -->
+    <div class="footer-col">
+      <h4 class="footer-title">Enlaces Rápidos</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/" class="footer-link">Inicio</a></li>
+        <li><a routerLink="/tratamientos" class="footer-link">Tratamientos</a></li>
+        <li><a routerLink="/nosotros" class="footer-link">Nosotros</a></li>
+        <li><a routerLink="/conoce" class="footer-link">Conoce</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact details summary -->
+    <div class="footer-col">
+      <h4 class="footer-title">Contacto</h4>
+      <ul class="footer-links">
+        <li class="footer-link">{{ clinicInfo()?.address }}</li>
+        <li class="footer-link">{{ clinicInfo()?.phone }}</li>
+        <li class="footer-link">{{ clinicInfo()?.email }}</li>
+      </ul>
+    </div>
+
+    <!-- Legal note or schedule -->
+    <div class="footer-col">
+      <h4 class="footer-title">Horarios</h4>
+      <ul class="footer-links">
+        <li class="footer-link">{{ clinicInfo()?.schedule }}</li>
+        <li class="footer-link" style="color: var(--color-primary);">Sábado y Domingo cerrado</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Clínica de Ortodoncia Dr. Carlos. Todos los derechos reservados.</p>
+    <p>Desarrollado en Talca, Chile.</p>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     FLOATING WHATSAPP WIDGET
+     ========================================================================== -->
+<div class="whatsapp-floating-widget">
+  <div class="whatsapp-bubble">
+    ¿Quieres agendar una hora? ¡Escríbenos!
+  </div>
+  <a [href]="'https://wa.me/' + (clinicInfo()?.whatsapp || '56940034778') + '?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n.'" 
+     target="_blank" 
+     class="whatsapp-floating-btn"
+     aria-label="Contactar por WhatsApp">
+    <!-- WhatsApp Icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.25 8.477 3.517 2.266 2.268 3.513 5.28 3.51 8.487-.005 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.729-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.966a9.79 9.79 0 0 0-6.979-2.899c-5.443 0-9.863 4.374-9.869 9.804-.002 1.8.484 3.559 1.411 5.112l-.955 3.49 3.583-.943zm10.155-6.93c-.3-.15-1.774-.875-2.046-.975-.27-.1-.468-.15-.665.15-.198.3-.765.975-.938 1.175-.173.2-.347.225-.648.075-.3-.15-1.266-.467-2.41-1.485-.89-.794-1.49-1.775-1.665-2.075-.175-.3-.019-.463.13-.612.135-.133.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.665-1.6-1.02-2.45-.347-.833-.695-.72-.958-.733-.246-.013-.527-.015-.808-.015s-.738.105-1.125.525c-.387.42-1.478 1.444-1.478 3.52s1.512 4.074 1.722 4.348c.21.275 2.977 4.546 7.21 6.377 1.007.435 1.793.695 2.408.89.1.031.782.336 1.077.292.33-.05 1.774-.725 2.022-1.425.247-.7.247-1.3.173-1.425-.074-.125-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+</div>

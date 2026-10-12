@@ -29,7 +29,11 @@
             ],
             "styles": [
               "src/styles.css"
-            ]
+            ],
+            "outputPath": {
+              "base": "dist/frontend",
+              "browser": ""
+            }
           },
           "configurations": {
             "production": {

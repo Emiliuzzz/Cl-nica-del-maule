@@ -8,7 +8,7 @@ import { ClinicInfo, Service, ContactMessage } from '../models/clinic.models';
 })
 export class ClinicService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8000/api';
+  private apiUrl = 'https://cl-nica-del-maule.onrender.com/api';
 
   // Shared state signals
   readonly clinicInfo = signal<ClinicInfo | null>(null);

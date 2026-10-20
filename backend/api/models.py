@@ -4,7 +4,7 @@ class ClinicInfo(models.Model):
     name = models.CharField(max_length=100, default="CEOM")
     address = models.CharField(max_length=255, default="30 Oriente 1562, oficina 907, Centro Las Rastras III, Talca")
     phone = models.CharField(max_length=50, default="+56 71 2981436")
-    whatsapp = models.CharField(max_length=50, default="+569 4003 4778")
+    whatsapp = models.CharField(max_length=50, default="56967458996")
     email = models.EmailField(default="contacto@ceom.cl")
     schedule = models.TextField(default="Lunes a viernes de 9:00 a 19:00 hrs")
     map_iframe_url = models.TextField(

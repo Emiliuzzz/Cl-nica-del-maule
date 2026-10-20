@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
                 ('name', models.CharField(default='CEOM', max_length=100)),
                 ('address', models.CharField(default='30 Oriente 1562, oficina 907, Centro Las Rastras III, Talca', max_length=255)),
                 ('phone', models.CharField(default='+56 71 2981436', max_length=50)),
-                ('whatsapp', models.CharField(default='+569 4003 4778', max_length=50)),
+                ('whatsapp', models.CharField(default='56967458996', max_length=50)),
                 ('email', models.EmailField(default='contacto@ceom.cl', max_length=254)),
                 ('schedule', models.TextField(default='Lunes a viernes de 9:00 a 19:00 hrs')),
                 ('map_iframe_url', models.TextField(default='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.4725574519965!2d-71.6212173!3d-35.4307525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96f6e5c8eef8cfdf%3A0x1fbfa70198083818!2sCentro%20Las%20Rastras%20III!5e0!3m2!1ses-419!2scl!4v1700000000000!5m2!1ses-419!2scl', help_text='URL del iframe de Google Maps (src)')),

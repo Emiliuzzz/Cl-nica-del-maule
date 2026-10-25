@@ -85,8 +85,7 @@
       <h4 class="footer-title">Contacto</h4>
       <ul class="footer-links">
         <li class="footer-link">{{ clinicInfo()?.address }}</li>
-        <li class="footer-link">{{ clinicInfo()?.phone }}</li>
-        <li class="footer-link">{{ clinicInfo()?.email }}</li>
+        <li class="footer-link"><a class="footer-link" href="https://wa.me/56932348246" target="_blank" rel="noopener">{{ clinicInfo()?.phone }}</a></li>
       </ul>
     </div>
 
@@ -113,7 +112,7 @@
   <div class="whatsapp-bubble">
     ¿Quieres agendar una hora? ¡Escríbenos!
   </div>
-  <a [href]="'https://wa.me/' + (clinicInfo()?.whatsapp || '56967458996') + '?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n.'" 
+  <a href="https://wa.me/56932348246?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n." 
      target="_blank" 
      class="whatsapp-floating-btn"
      aria-label="Contactar por WhatsApp">

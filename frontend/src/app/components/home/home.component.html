@@ -10,7 +10,7 @@
         Ortodoncia avanzada para diseñar tu sonrisa ideal
       </h1>
       <p class="hero-description">
-        En la <strong>Clínica de Ortodoncia del Maule</strong> somos especialistas dedicados a corregir la alineación y oclusión de tus dientes con tratamientos cómodos y tecnología de punta.
+        En la <strong>Clínica de Ortodoncia del Maule</strong> somos especialistas dedicados a corregir la alineación y oclusión de tus dientes con tratamientos personalizados.
       </p>
       
       <div class="hero-bullets">
@@ -37,7 +37,7 @@
           Ver Tratamientos
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-        <a [href]="'https://wa.me/' + (clinicInfo()?.whatsapp || '56967458996') + '?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n.'" 
+        <a href="https://wa.me/56932348246?text=Hola!%20Me%20gustar%C3%ADa%20agendar%20una%20evaluaci%C3%B3n." 
            target="_blank" 
            class="btn btn-secondary">
            Escríbenos por WhatsApp
@@ -111,7 +111,7 @@
             <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
           </svg>
         </div>
-        <h3 class="card-title">Nuestra Clínica & Tecnología</h3>
+        <h3 class="card-title">Nuestra Clínica</h3>
         <p class="card-description">Explora nuestras modernas instalaciones en Talca y preguntas frecuentes.</p>
         <span class="card-link">
           Explorar Clínica
@@ -148,7 +148,7 @@
             </div>
             <div>
               <p class="contact-detail-title">Dirección</p>
-              <p class="contact-detail-value">{{ clinicInfo()?.address }}</p>
+              <p class="contact-detail-value">1 Sur 690<br>Oficinas 811–812, Edificio Plaza</p>
             </div>
           </div>
 
@@ -158,21 +158,8 @@
               <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             </div>
             <div>
-              <p class="contact-detail-title">Teléfono de Atención</p>
-              <p class="contact-detail-value">{{ clinicInfo()?.phone }}</p>
-            </div>
-          </div>
-
-          <!-- Correo -->
-          <div class="contact-detail-item">
-            <div class="contact-icon-box">
-              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            </div>
-            <div>
-              <p class="contact-detail-title">Correo de Contacto</p>
-              <p class="contact-detail-value">
-                <a [href]="'mailto:' + clinicInfo()?.email">{{ clinicInfo()?.email }}</a>
-              </p>
+              <p class="contact-detail-title">WhatsApp</p>
+              <p class="contact-detail-value"><a href="https://wa.me/56932348246" target="_blank" rel="noopener">+56 9 3234 8246</a></p>
             </div>
           </div>
 
@@ -225,15 +212,6 @@
               <input type="text" formControlName="name" class="form-control" placeholder="Ej. Juan Pérez">
               @if (contactForm.get('name')?.touched && contactForm.get('name')?.invalid) {
                 <span class="form-error">Ingresa al menos 3 caracteres.</span>
-              }
-            </div>
-
-            <!-- Email -->
-            <div class="form-group">
-              <label class="form-label">Correo Electrónico *</label>
-              <input type="email" formControlName="email" class="form-control" placeholder="nombre@correo.com">
-              @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
-                <span class="form-error">Ingresa un correo electrónico válido.</span>
               }
             </div>
 

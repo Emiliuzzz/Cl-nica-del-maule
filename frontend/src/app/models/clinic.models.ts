@@ -4,7 +4,6 @@ export interface ClinicInfo {
   address: string;
   phone: string;
   whatsapp: string;
-  email: string;
   schedule: string;
   map_iframe_url: string;
   instagram_url?: string;
@@ -26,7 +25,6 @@ export interface Service {
 export interface ContactMessage {
   id?: number;
   name: string;
-  email: string;
   phone?: string;
   subject?: string;
   message: string;

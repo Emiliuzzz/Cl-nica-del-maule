@@ -23,7 +23,6 @@ export class HomeComponent implements OnInit {
   constructor() {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
-      email: ['', [Validators.required, Validators.email]],
       phone: ['', [Validators.required, Validators.pattern(/^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/)]],
       subject: ['', [Validators.required]],
       message: ['', [Validators.required, Validators.minLength(10)]]
@@ -42,20 +41,11 @@ export class HomeComponent implements OnInit {
       return;
     }
 
-    this.formStatus.set('submitting');
-    
-    this.clinicService.sendContactMessage(this.contactForm.value).subscribe({
-      next: () => {
-        this.formStatus.set('success');
-        this.contactForm.reset();
-        setTimeout(() => {
-          this.formStatus.set('idle');
-        }, 5000);
-      },
-      error: (err) => {
-        console.error('Error submitting form:', err);
-        this.formStatus.set('error');
-      }
-    });
+    const { name, phone, subject, message } = this.contactForm.value;
+    const text = `Hola, soy ${name}. Mi teléfono es ${phone}. Asunto: ${subject}. ${message}`;
+    window.open(`https://wa.me/56932348246?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    this.formStatus.set('success');
+    this.contactForm.reset();
+    setTimeout(() => this.formStatus.set('idle'), 5000);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClinicService } from '../../services/clinic.service';
 import { Service } from '../../models/clinic.models';
@@ -15,6 +15,51 @@ export class TratamientosComponent implements OnInit {
   readonly services = this.clinicService.services;
   readonly clinicInfo = this.clinicService.clinicInfo;
   readonly selectedService = signal<Service | null>(null);
+  readonly featuredServices: Service[] = [
+    {
+      id: 1,
+      title: 'Ortodoncia con brackets metálicos',
+      short_description: 'Una alternativa efectiva para corregir dientes apiñados, separados o problemas de mordida.',
+      long_description: 'Los brackets metálicos ayudan a mover gradualmente los dientes y mejorar su alineación y mordida. El plan y el tiempo de tratamiento dependen de la evaluación de cada caso.',
+      icon_name: 'tooth',
+      order: 1,
+      is_active: true
+    },
+    {
+      id: 2,
+      title: 'Ortodoncia con brackets cerámicos',
+      short_description: 'Brackets del color del diente para quienes buscan una alternativa más discreta.',
+      long_description: 'Los brackets cerámicos permiten corregir problemas de alineación y mordida con una apariencia más discreta. Su indicación depende de las necesidades y características de cada paciente.',
+      icon_name: 'sparkles',
+      order: 2,
+      is_active: true
+    },
+    {
+      id: 3,
+      title: 'Brackets autoligados',
+      short_description: 'Un sistema de brackets que puede indicarse para distintos problemas de alineación dental.',
+      long_description: 'El sistema autoligado utiliza brackets diseñados para sujetar el arco sin ligaduras elásticas convencionales. El ortodoncista evalúa si es adecuado para cada caso y define el plan de controles.',
+      icon_name: 'smile',
+      order: 3,
+      is_active: true
+    },
+    {
+      id: 4,
+      title: 'Ortodoncia interceptiva infantil',
+      short_description: 'Evaluación temprana del crecimiento y la mordida en niños y niñas.',
+      long_description: 'Durante el crecimiento, una evaluación ortodóncica puede detectar a tiempo alteraciones en la posición dental o en la mordida. Si se requiere tratamiento, el especialista indicará el aparato y el momento apropiados.',
+      icon_name: 'baby',
+      order: 4,
+      is_active: true
+    }
+  ];
+  readonly displayServices = computed(() => {
+    const currentServices = this.services();
+    const missingServices = this.featuredServices.filter(
+      featured => !currentServices.some(service => service.title.toLowerCase() === featured.title.toLowerCase())
+    );
+    return [...currentServices, ...missingServices].slice(0, 4);
+  });
 
   ngOnInit(): void {
     if (this.services().length === 0) {

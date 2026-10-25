@@ -27,7 +27,7 @@
     </div>
 
     <div class="treatments-grid">
-      @for (service of services(); track service.id) {
+      @for (service of displayServices(); track service.id) {
         <div class="treatment-card animate-fade-in-up" (click)="openServiceDetail(service)" style="cursor: pointer;">
           <div class="card-icon-wrapper">
             <svg class="card-icon" viewBox="0 0 24 24" [innerHTML]="getSvgIcon(service.icon_name)"></svg>

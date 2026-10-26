@@ -16,12 +16,7 @@ export class ClinicService {
 
   getClinicInfo(): Observable<ClinicInfo> {
     return this.http.get<ClinicInfo>(`${this.apiUrl}/info/`).pipe(
-      tap(info => this.clinicInfo.set({
-        ...info,
-        address: '1 Sur 690, oficinas 811–812, Edificio Plaza',
-        phone: '+56 9 3234 8246',
-        whatsapp: '56932348246'
-      }))
+      tap(info => this.clinicInfo.set(info))
     );
   }
 
@@ -35,4 +30,3 @@ export class ClinicService {
     return this.http.post<ContactMessage>(`${this.apiUrl}/contact/`, message);
   }
 }
-

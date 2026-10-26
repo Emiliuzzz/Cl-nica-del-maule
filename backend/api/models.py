@@ -1,14 +1,14 @@
 from django.db import models
 
 class ClinicInfo(models.Model):
-    name = models.CharField(max_length=100, default="CEOM")
-    address = models.CharField(max_length=255, default="30 Oriente 1562, oficina 907, Centro Las Rastras III, Talca")
-    phone = models.CharField(max_length=50, default="+56 71 2981436")
-    whatsapp = models.CharField(max_length=50, default="56967458996")
-    email = models.EmailField(default="contacto@ceom.cl")
+    name = models.CharField(max_length=100, default="Clínica de Ortodoncia Dr. Carlos")
+    address = models.CharField(max_length=255, default="1 Sur 690, oficinas 811–812, Edificio Plaza, Talca")
+    phone = models.CharField(max_length=50, default="+56 9 3234 8246")
+    whatsapp = models.CharField(max_length=50, default="56932348246")
+    email = models.EmailField(blank=True, null=True, default="contacto@drcarlos.cl")
     schedule = models.TextField(default="Lunes a viernes de 9:00 a 19:00 hrs")
     map_iframe_url = models.TextField(
-        default="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.4725574519965!2d-71.6212173!3d-35.4307525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96f6e5c8eef8cfdf%3A0x1fbfa70198083818!2sCentro%20Las%20Rastras%20III!5e0!3m2!1ses-419!2scl!4v1700000000000!5m2!1ses-419!2scl",
+        default="https://maps.google.com/maps?q=1+Sur+690,+Talca,+Chile&t=&z=16&ie=UTF8&iwloc=&output=embed",
         help_text="URL del iframe de Google Maps (src)"
     )
     instagram_url = models.URLField(blank=True, null=True)
@@ -28,7 +28,7 @@ class Service(models.Model):
     icon_name = models.CharField(
         max_length=50, 
         default="activity", 
-        help_text="Nombre de icono para el frontend (ej. shield, activity, heart)"
+        help_text="Nombre de icono para el frontend (ej. tooth, sparkles, smile, baby)"
     )
     video_url = models.URLField(blank=True, null=True, help_text="Enlace de video de demostración (YouTube/Vimeo/etc.)")
     image = models.ImageField(upload_to='services/', blank=True, null=True)
@@ -45,7 +45,7 @@ class Service(models.Model):
 
 class ContactMessage(models.Model):
     name = models.CharField(max_length=100)
-    email = models.EmailField()
+    email = models.EmailField(blank=True, null=True)
     phone = models.CharField(max_length=50, blank=True, null=True)
     subject = models.CharField(max_length=150, blank=True, null=True)
     message = models.TextField()

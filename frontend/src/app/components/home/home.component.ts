@@ -42,6 +42,12 @@ export class HomeComponent implements OnInit {
     }
 
     const { name, phone, subject, message } = this.contactForm.value;
+
+    // Guardar en el backend para registro histórico en el panel de administración
+    this.clinicService.sendContactMessage({ name, phone, subject, message }).subscribe({
+      error: (err) => console.warn('No se pudo sincronizar el mensaje con el backend:', err)
+    });
+
     const text = `Hola, soy ${name}. Mi teléfono es ${phone}. Asunto: ${subject}. ${message}`;
     window.open(`https://wa.me/56932348246?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     this.formStatus.set('success');

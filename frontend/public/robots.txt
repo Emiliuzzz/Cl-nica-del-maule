@@ -1,0 +1,6 @@
+# robots.txt para Clinica de Ortodoncia Dr. Carlos (Talca, Maule, Chile)
+User-agent: *
+Allow: /
+
+# Mapa del sitio oficial
+Sitemap: https://clinicadrcarlos.cl/sitemap.xml
